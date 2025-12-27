@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3b00fa1858ef6442aadb8279d289895, type: 3}
+  m_Name: 001_Sword
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  icon: {fileID: -362298721, guid: 2a3075b323bea3b4caaac7fc7756bbb2, type: 3}
+  type: 5
+  id: 0
+  Damage: 0
+  Deffent: 0
+  itemName: DDDDD
+  description: 
+  maxStack: 99
+  healAmount: 0
+  manaAmount: 0
+  itemSpawnPrefab: {fileID: 4553939142997638092, guid: 26215de009b38e349841fa49490d1a09, type: 3}
+  _MeshPrefab: {fileID: 1354800679419327637, guid: 08b9e99a96a5be64da7196039791df4a, type: 3}

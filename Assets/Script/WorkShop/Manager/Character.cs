@@ -15,7 +15,7 @@ public class Character : Identity, Idestoryable
     public int Damage = 10;
     public int Deffent = 10;
     public float movementSpeed;
-    protected Animator animator;
+    public Animator animator;
     Quaternion newRotation;
 
     public event Action<Idestoryable> OnDestory;

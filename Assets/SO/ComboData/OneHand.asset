@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6146afe99e071894ca9532baa0ca7f42, type: 3}
+  m_Name: OneHand
+  m_EditorClassIdentifier: Assembly-CSharp::SOComboData
+  comboAnimation:
+  - {fileID: 7400000, guid: 9d384334e38be034a9875a73728c05c0, type: 2}
+  - {fileID: 7400000, guid: 0fbbc3012535186489d3bf8203a0c860, type: 2}
+  - {fileID: 7400000, guid: dc800ea21d48efc4da8bd15cb33e16f6, type: 2}
+  carryWeapon: {fileID: 7400000, guid: ca1f6f3ed0540484090b90047d94dbb8, type: 3}
+  idleWeapon: {fileID: 7400000, guid: c32d21769dd96664fbd0e245cb247bca, type: 3}

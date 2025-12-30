@@ -34,6 +34,7 @@ public class InventorySlot : MonoBehaviour,IBeginDragHandler,IDragHandler,IEndDr
         canvas = GetComponentInParent<Canvas>();
         canvasGroup = GetComponent<CanvasGroup>();
         siblingIndex = transform.GetSiblingIndex();
+        icons.color = emptyColor;
     }
      void Update()
     {
@@ -124,17 +125,29 @@ public class InventorySlot : MonoBehaviour,IBeginDragHandler,IDragHandler,IEndDr
             iventory.RemoveItem(this);
         
     }
+    public virtual bool CanAcceptItem(ItemSO itemToCheck)
+    {
+        return true; // ช่องปกติรับได้ทุกอย่าง
+    }
+
     public virtual void SwapSlot(InventorySlot newSlot)
     {
-        ItemSO keepItem;
-        int keepstack;
-        keepItem = item;
-        keepstack = stack;
+        if (newSlot == null) return;
+
+        // --- เพิ่มการเช็คสองทาง ---
+        // 1. เรา (เป้าหมาย) รับของจากเขาได้ไหม?
+        // 2. เขา (ต้นทาง) รับของจากเราได้ไหม?
+        if (!this.CanAcceptItem(newSlot.item) || !newSlot.CanAcceptItem(this.item))
+        {
+            Debug.LogWarning("ไม่สามารถสลับได้: ประเภทไอเทมไม่ตรงกับเงื่อนไขของช่อง");
+            return;
+        }
+
+        ItemSO keepItem = item;
+        int keepstack = stack;
 
         SetSwap(newSlot.item, newSlot.stack);
-
         newSlot.SetSwap(keepItem, keepstack);
-        
     }
     public virtual void SetSwap(ItemSO swapItem, int amount)
     {

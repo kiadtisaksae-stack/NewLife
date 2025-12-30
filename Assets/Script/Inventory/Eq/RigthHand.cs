@@ -15,7 +15,8 @@ public class RigthHand : InventorySlot
 
         if (sourceSlot == null || sourceSlot.item == null)
             return;
-
+        if(iventory.leftHandSlots.item.type >=7)
+            return;
         // ผ่านได้เฉพาะ Weapon หรือ Empty
         if (sourceSlot.item.type != 0 && sourceSlot.item.type != 5)
             return;
@@ -25,8 +26,13 @@ public class RigthHand : InventorySlot
 
         iventory.RefreshEquipMent();
     }
+    public override bool CanAcceptItem(ItemSO itemToCheck)
+    {
+        // รับได้เฉพาะ Empty(0) หรือ Weapon(5)
+        return itemToCheck.type == 0 || itemToCheck.type == 5;
+    }
 
-   
-    
+
+
 }
     

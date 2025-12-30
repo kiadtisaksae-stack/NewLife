@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6146afe99e071894ca9532baa0ca7f42, type: 3}
+  m_Name: Bow
+  m_EditorClassIdentifier: Assembly-CSharp::SOComboData
+  comboAnimation:
+  - {fileID: 7400000, guid: b5b62506a70a50d42962db9201b33539, type: 2}
+  - {fileID: 7400000, guid: 0280f8c7221be0c47a40e6f9e36c928d, type: 2}
+  carryWeapon: {fileID: 7400000, guid: 70c26127f2dc71248b9dfbfe0d455684, type: 2}
+  idleWeapon: {fileID: 7400000, guid: 91c3a405078d6c448915bc6e1771c370, type: 2}

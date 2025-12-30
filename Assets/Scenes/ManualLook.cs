@@ -1,19 +1,34 @@
-//using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.EventSystems;
 
-//public class ManualLook : MonoBehaviour
-//{
-//    public Transform cameraPivot;
-//    public float sensitivity = 100f;
-//    Vector2 look;
+public class ManualLook : MonoBehaviour,
+    IPointerDownHandler,
+    IDragHandler,
+    IPointerUpHandler
+{
+    Vector2 lastPos;
 
-//    public void OnLook(InputAction.CallbackContext ctx)
-//    {
-//        look = ctx.ReadValue<Vector2>();
-//    }
+    [Header("Settings")]
+    public float sensitivity = 0.1f;
 
-//    void Update()
-//    {
-//        transform.Rotate(Vector3.up * look.x * sensitivity * Time.deltaTime);
-//        cameraPivot.Rotate(Vector3.left * look.y * sensitivity * Time.deltaTime);
-//    }
-//}
+    [Header("Reference")]
+    public StarterAssets.StarterAssetsInputs input; // ← ลากใส่
+
+    public void OnPointerDown(PointerEventData e)
+    {
+        lastPos = e.position;
+    }
+
+    public void OnDrag(PointerEventData e)
+    {
+        Vector2 delta = (e.position - lastPos) * sensitivity;
+        lastPos = e.position;
+
+        input.LookInput(delta); // ⭐ เขียนค่า 
+    }
+
+    public void OnPointerUp(PointerEventData e)
+    {
+        input.LookInput(Vector2.zero);
+    }
+}

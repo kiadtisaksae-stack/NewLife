@@ -65,14 +65,19 @@ public class InventoryCanvas : MonoBehaviour
     public void InventoryToggle()
     {
         inventoryPanel.gameObject.SetActive(!inventoryPanel.gameObject.activeSelf);
-        
-    }
+        if (inventoryPanel.gameObject.activeInHierarchy)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
 
-
-    void Update()
-    {
-       
     }
+    
     public void FillAllQuickSlotsWithSwap()
     {
         // สร้างลิสต์เก็บช่อง Inventory ที่มีไอเท็ม (ไม่รวมช่องว่าง)
@@ -299,34 +304,26 @@ public class InventoryCanvas : MonoBehaviour
     #endregion
     public void RefreshEquipMent()
     {
-        if (rightHandSlots != null && rightHandSlots.item != null)
+        if (player == null) player = FindFirstObjectByType<Player>();
+
+        // --- จัดการมือขวา (Right Hand Slots) ---
+        if (rightHandSlots != null)
         {
-            player.EquipWeapon(rightHandSlots.item);
+            // ส่งไอเทมจากช่องขวาไปให้ Player (ส่ง WeapownTranfrom เข้าไปด้วยถ้าต้องการแยกฟังก์ชัน)
+            player.EquipRightHand(rightHandSlots.item);
         }
-        else
+
+        // --- จัดการมือซ้าย (Left Hand Slots) ---
+        if (leftHandSlots != null)
         {
-            // ลบอาวุธที่ถืออยู่ถ้าไม่มีอาวุธสวมใส่
-            for (int i = player.WeapownTranfrom.childCount - 1; i >= 0; i--)
-            {
-                Destroy(player.WeapownTranfrom.GetChild(i).gameObject);
-            }
-
-        }
-        if (leftHandSlots != null && leftHandSlots.item != null)
-        {
-            player.EquipWeapon(leftHandSlots.item);
-        }
-        else
-        {             // ลบอาวุธที่ถืออยู่ถ้าไม่มีอาวุธสวมใส่
-            for (int i = player.shieldTranfrom.childCount - 1; i >= 0; i--)
-            {
-                Destroy(player.shieldTranfrom.GetChild(i).gameObject);
-            }
+            // ส่งไอเทมจากช่องซ้ายไปให้ Player
+            player.EquipLeftHand(leftHandSlots.item);
         }
 
-
-
-
+        // อัปเดตค่าพลังตัวละครด้วย (ถ้ามี)
+        player.UpdateEquipmentStats();
     }
-    
+
+
 }
+    

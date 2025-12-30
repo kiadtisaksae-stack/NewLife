@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   icon: {fileID: -362298721, guid: 2a3075b323bea3b4caaac7fc7756bbb2, type: 3}
   type: 5
-  id: 0
+  id: 1
   Damage: 0
   Deffent: 0
   itemName: DDDDD
@@ -23,4 +23,5 @@ MonoBehaviour:
   healAmount: 0
   manaAmount: 0
   itemSpawnPrefab: {fileID: 4553939142997638092, guid: 26215de009b38e349841fa49490d1a09, type: 3}
-  _MeshPrefab: {fileID: 1354800679419327637, guid: 08b9e99a96a5be64da7196039791df4a, type: 3}
+  _MeshPrefab: {fileID: 614059483062402158, guid: 722706cdfaa0b7648a4e36f4ebf46a3e, type: 3}
+  comboData: {fileID: 11400000, guid: 1a19ba485796c5d4082859ce78290968, type: 2}

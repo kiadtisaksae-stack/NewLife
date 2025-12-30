@@ -19,5 +19,6 @@ public class ItemSO : ScriptableObject
     [Header("Normal Prefab")]
     public GameObject itemSpawnPrefab;
     public GameObject _MeshPrefab;
-
+    [Header("SOCombo Data")]
+    public SOComboData comboData;
 }
